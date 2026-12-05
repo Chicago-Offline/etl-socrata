@@ -1,9 +1,9 @@
 {
-    "name": "etl-chicago-data",
+    "name": "etl-socrata",
     "type": "module",
     "private": true,
     "version": "1.0.0",
-    "description": "CloudTAK ETL for Chicago Data Portal incident feeds",
+    "description": "CloudTAK ETL for Socrata (Tyler Data & Insights) open-data portals",
     "main": "task.ts",
     "scripts": {
         "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",

@@ -1,7 +1,7 @@
 {
     "version": "1.0",
-    "name": "Chicago Data Portal",
-    "description": "Ingests point incident feeds from the Chicago Data Portal (Socrata): traffic crashes, 311 service requests, shooting victims, and a weekly crime digest. Feature stale time is sized to each feed's measured publication lag.",
+    "name": "Socrata Open Data",
+    "description": "Generic ETL for any Socrata (Tyler Data & Insights) open-data portal. Point it at a portal host and resource id, or pick a preset for a dataset whose publication lag has already been measured. Auto-detects the four geometry shapes Socrata publishes, and reports a dataset's real freshness when a run comes back empty.",
     "compute": {
         "memory": 512,
         "timeout": 120
@@ -10,13 +10,13 @@
         {
             "resource": "feature:*",
             "required": true,
-            "description": "Posts incident features to the map"
+            "description": "Posts point features to the map"
         }
     ],
     "invocations": {
         "incoming": {
             "schedule": {
-                "description": "Polls the selected Chicago Data Portal resource on a schedule.",
+                "description": "Polls the selected Socrata resource on a schedule.",
                 "default": {
                     "enabled": true,
                     "schedule": "rate(15 minutes)"
