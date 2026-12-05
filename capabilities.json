@@ -1,0 +1,27 @@
+{
+    "version": "1.0",
+    "name": "Chicago Data Portal",
+    "description": "Ingests point incident feeds from the Chicago Data Portal (Socrata): traffic crashes, 311 service requests, shooting victims, and a weekly crime digest. Feature stale time is sized to each feed's measured publication lag.",
+    "compute": {
+        "memory": 512,
+        "timeout": 120
+    },
+    "permissions": [
+        {
+            "resource": "feature:*",
+            "required": true,
+            "description": "Posts incident features to the map"
+        }
+    ],
+    "invocations": {
+        "incoming": {
+            "schedule": {
+                "description": "Polls the selected Chicago Data Portal resource on a schedule.",
+                "default": {
+                    "enabled": true,
+                    "schedule": "rate(15 minutes)"
+                }
+            }
+        }
+    }
+}

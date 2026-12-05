@@ -1,0 +1,24 @@
+{
+    "name": "etl-chicago-data",
+    "type": "module",
+    "private": true,
+    "version": "1.0.0",
+    "description": "CloudTAK ETL for Chicago Data Portal incident feeds",
+    "main": "task.ts",
+    "scripts": {
+        "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",
+        "build": "tsc --build",
+        "test": "exit 0"
+    },
+    "author": "Chicago Offline",
+    "license": "MIT",
+    "devDependencies": {
+        "oxlint": "^1.94.0",
+        "oxlint-tsgolint": "^7.0.2007",
+        "typescript": "^7.0.0"
+    },
+    "dependencies": {
+        "@sinclair/typebox": "^0.34.0",
+        "@tak-ps/etl": "^11.2.0"
+    }
+}
