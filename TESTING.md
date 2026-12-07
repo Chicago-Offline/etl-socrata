@@ -1,6 +1,6 @@
 # Testing against an infra-TAK CloudTAK
 
-Reference box: **steintak.com** — CloudTAK 14.5.1 at `map.steintak.com`, infra-TAK console
+Reference box: **steintak.com** — CloudTAK **14.5.2** at `map.steintak.com`, infra-TAK console
 at `https://52.14.226.150:5001`.
 
 Two stages. Do stage 1 first; it needs nothing installed on the box.
@@ -17,9 +17,10 @@ Two stages. Do stage 1 first; it needs nothing installed on the box.
 | `node dist/task.js control:webhooks` | serves on :5002 (unused by this task) |
 | `node dist/task.js control:email` | email invocation (unused by this task) |
 
-**All of them need `ETL_API` set**, including `capabilities` — verified: without it the
-constructor throws `No ETL API URL Provided` before any command dispatch. There is no
-offline smoke test.
+**All of them need `ETL_API` *and* `ETL_LAYER` set**, including `capabilities` — verified
+2026-12-06 by running it: the constructor throws `No ETL API URL Provided`, then
+`No ETL Layer Provided`, both before any command dispatch. There is no offline smoke
+test, not even for schema output — you need a real layer id in hand first.
 
 The library reads a `.env` **next to the built file**, i.e. `dist/.env`:
 
@@ -44,7 +45,7 @@ feature count before submit, so a quiet upstream is distinguishable from a broke
 Features land in the layer you pointed at and expire on their own `stale`.
 
 The layer has to exist in CloudTAK before this works — `submit()` posts to an existing
-layer id. **Unverified:** whether CloudTAK 14.5.1 will let you create a layer with no ETL
+layer id. **Unverified:** whether CloudTAK 14.5.2 will let you create a layer with no ETL
 image installed yet. If it will not, do stage 2 first.
 
 To exercise the generic path rather than a preset, set `PRESET=Custom…` plus
